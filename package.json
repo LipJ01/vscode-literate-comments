@@ -46,6 +46,11 @@
 					"type": "boolean",
 					"default": true,
 					"description": "Enable CodeLens for detected Markdown blocks"
+				},
+				"literate-comments.hover.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable hover preview for Markdown comments"
 				}
 			}
 		}

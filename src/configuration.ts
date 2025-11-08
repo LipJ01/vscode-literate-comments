@@ -10,4 +10,8 @@ export class Configuration {
 	get codeLensEnabled(): boolean {
 		return this.raw.get<boolean>("codeLens.enabled")!;
 	}
+
+	get hoverEnabled(): boolean {
+		return this.raw.get<boolean>("hover.enabled") ?? true;
+	}
 }
