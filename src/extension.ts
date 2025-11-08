@@ -1,5 +1,6 @@
 import { commands, ExtensionContext, languages, Range, TextDocument, ViewColumn, window, workspace } from "vscode";
 import { MarkdownLensProvider } from "./MarkdownLensProvider";
+import { MarkdownHoverProvider } from "./MarkdownHoverProvider";
 import { showPreview, showLens } from "./showPreview";
 import { MarkdownFileProvider, SCHEME } from "./MarkdownFileProvider";
 import { SyntaxMap } from "./SyntaxMap";
@@ -29,6 +30,7 @@ export function activate(context: ExtensionContext) {
 		fileProvider,
 		languageComments,
 		languages.registerCodeLensProvider("*", new MarkdownLensProvider(languageComments)),
+		languages.registerHoverProvider("*", new MarkdownHoverProvider(languageComments)),
 		workspace.registerFileSystemProvider(SCHEME, fileProvider),
 		commands.registerCommand("literate-comments.preview", previewCommand(context, false)),
 		commands.registerCommand("literate-comments.previewToSide", previewCommand(context, true)),

@@ -143,4 +143,16 @@ export class DocumentMap {
 		if (line === this.bounds.end.line) return this.bounds.end;
 		else return new Position(line, this.length(line));
 	}
+
+	findCommentGroupAtPosition(position: Position): CommentGroup[] | undefined {
+		const groups = this.groupComments();
+		for (const group of groups) {
+			const first = group[0];
+			const last = group[group.length - 1];
+			if (position.isAfterOrEqual(first.start) && position.isBeforeOrEqual(last.end)) {
+				return group;
+			}
+		}
+		return undefined;
+	}
 }
